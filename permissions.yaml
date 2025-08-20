@@ -1,0 +1,48 @@
+# Matriz de permissões global
+resources:
+  api:
+    read: [user, admin, manager]
+    write: [admin, manager]
+    delete: [admin]
+    
+  project:
+    read: [admin, manager, developer, analyst, viewer]
+    write: [admin, manager, developer]
+    delete: [admin, manager]
+    
+  code:
+    read: [admin, manager, developer]
+    write: [admin, developer]
+    review: [admin, manager, developer]
+    
+  metrics:
+    read: [admin, manager, analyst, viewer]
+    export: [admin, manager]
+    
+  user:
+    read: [admin, manager]
+    write: [admin]
+    delete: [admin]
+
+# Permissões contextuais (por organização)
+contexts:
+  organization:
+    resources:
+      project:
+        read: [org-admin, org-manager, org-developer, org-viewer]
+        write: [org-admin, org-manager, org-developer]
+        delete: [org-admin, org-manager]
+
+# Regras de composição de roles
+role_composition:
+  - global_roles: [admin]
+    org_context: any
+    effective_role: org-admin
+    
+  - global_roles: [manager]
+    org_context: tech
+    effective_role: org-manager
+    
+  - global_roles: [developer]
+    org_context: any
+    effective_role: org-developer 
